@@ -41,7 +41,7 @@ checks everything and ends with `Ready.`
 
 If the script stops and prints a `winget` line: paste it, press Enter, close PowerShell, open it
 again, and run `cd C:\ai-automation` before running the script again (a new window starts in
-your home folder). If the download says `Repository not found`, you have no access yet.
+your home folder). If the download says `Repository not found`, check the address was pasted in full.
 
 
 ```
