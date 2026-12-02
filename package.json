@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Starter kit: drive your own Menu.Live store from Claude Code with Playwright",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "look": "playwright test flows/look-at-the-menu.spec.ts",
     "order": "playwright test flows/collection-order.spec.ts",

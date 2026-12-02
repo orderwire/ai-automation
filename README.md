@@ -149,3 +149,7 @@ Claude writes new flows into `flows\`. They are yours: change them, break them, 
 - Collection orders only: no delivery, no online payment.
 - Phone-sized browser only.
 - A store accepts at most 20 orders a minute from one address.
+
+## Licence
+
+MIT. See `LICENSE`.
