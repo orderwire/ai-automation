@@ -22,8 +22,12 @@ const slowMo = Number(process.env.ML_SLOW_MO ?? 0);
 
 export const settings = {
   storeUrl: storeUrl(),
-  name: (process.env.ML_NAME ?? '').trim() || 'Kit Tester',
-  phone: (process.env.ML_PHONE ?? '').trim() || '+353 87 412 3456',
+  /** The person running the kit: written in the order's note, so they can find their orders. */
+  name: (process.env.ML_NAME ?? '').trim() || 'someone',
+  /** Which invented customer orders: random, new, or a number (lib/customers.ts). */
+  customer: (process.env.ML_CUSTOMER ?? '').trim(),
+  /** Replaces the customer's phone when set. */
+  phone: (process.env.ML_PHONE ?? '').trim(),
   headed: yes(process.env.ML_HEADED),
   slowMo: Number.isFinite(slowMo) && slowMo > 0 ? slowMo : 0,
   allowOrders: yes(process.env.ML_ALLOW_ORDERS),

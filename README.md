@@ -27,8 +27,14 @@ kit, and opens your settings file `.env` in Notepad. Fill in two lines, save and
 
 ```
 ML_STORE=mystore        <- the name before .menu.live in your store's address
-ML_NAME=Somchai         <- your first name; it goes on your orders
+ML_NAME=Somchai         <- your first name; it goes in the note of your orders
 ```
+
+**Who the customer is.** Each order is placed by one of twelve invented Irish customers
+(`lib\customers.ts`), a different one each run. OrderWire tells customers apart by **phone
+number**, not by name: five orders with one phone number show as one customer on the till, even
+with five names. `ML_CUSTOMER` in `.env` chooses: `random`, a number such as `3` to keep one
+customer, or `new` for a brand-new phone number every run. The phone numbers are made up.
 
 `.env` stays on your PC. Git ignores it and Claude is not allowed to read it.
 
@@ -88,7 +94,9 @@ talk. Some things to try, easiest first:
 9. *Write a flow that checks every item on the menu opens and shows a price.*
 10. *Find "Pad Thai" on the menu, add 7 of them, then remove it from the basket again. Show me
     a screenshot after each step.* (Use an item from your own menu.)
-11. *I am going to take "Pad Thai" off the menu in OrderWire. Wait for me, then check it is gone
+11. *Place three orders from three different customers, then two more from the first one.
+    Tell me which phone numbers you used so I can find them on the till.*
+12. *I am going to take "Pad Thai" off the menu in OrderWire. Wait for me, then check it is gone
     from the storefront, or shows as unavailable.*
 
 Claude writes new flows into `flows\`. They are yours: change them, break them, ask for more.
@@ -112,7 +120,7 @@ Claude writes new flows into `flows\`. They are yours: change them, break them, 
 | `no menu at https://...menu.live` | The store name is wrong, or the store has no published menu |
 | `is not a demo store, so the kit will not place an order` | Check the store name. If you mean it, set `ML_ALLOW_ORDERS=yes` |
 | `this store confirms orders by an e-mail code` | Turn the e-mail code check off on your store |
-| `That phone number is not valid` | Set `ML_PHONE` in `.env` to a number valid in your store's country |
+| `That phone number is not valid` | Your store is not in Ireland: set `ML_PHONE` in `.env` to a number valid in its country |
 | The live browser does not open | It uses Microsoft Edge. In `.mcp.json` change `msedge` to `chrome` if you only have Chrome |
 | Anything else | Ask Claude: *the last run failed, what happened?* |
 

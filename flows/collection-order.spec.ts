@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { pickCustomer } from '../lib/customers';
 import { settings } from '../lib/settings';
 import { addToBasket, assertOrdersAreMeant, availableItemIds, byId, inspectItem, openMenu, step } from '../lib/store';
 
@@ -9,6 +10,7 @@ import { addToBasket, assertOrdersAreMeant, availableItemIds, byId, inspectItem,
  * store's till, where you accept it and move it on by hand.
  */
 test('a collection order', async ({ page }) => {
+  const customer = pickCustomer();
   await step(page, 'the menu', async () => {
     await openMenu(page);
   });
@@ -51,9 +53,9 @@ test('a collection order', async ({ page }) => {
       const asap = await time.locator('option[value=""]').evaluate(option => !(option as HTMLOptionElement).disabled);
       if (!asap) await time.selectOption({ index: 1 });
     }
-    await byId(form, 'checkout-field-name').fill(settings.name);
-    await byId(form, 'checkout-field-phone').fill(settings.phone);
-    await byId(form, 'checkout-field-note').fill('Placed by the automation kit');
+    await byId(form, 'checkout-field-name').fill(customer.name);
+    await byId(form, 'checkout-field-phone').fill(customer.phone);
+    await byId(form, 'checkout-field-note').fill(`Placed by the automation kit for ${settings.name}`);
     expect(
       await byId(form, 'checkout-field-email').count(),
       'this store confirms orders by an e-mail code, which a flow cannot read: turn that off on the store',
@@ -72,6 +74,6 @@ test('a collection order', async ({ page }) => {
 
   const code = (await byId(page, 'order-code').innerText()).replace(/^Order\s*/, '').trim();
   const status = await byId(page, 'order-status').getAttribute('data-status');
-  console.log(`  placed order ${code} (${status}) for ${settings.name}`);
+  console.log(`  placed order ${code} (${status}) as ${customer.name}, ${customer.phone}, for ${settings.name}`);
   console.log(`  follow it at ${page.url()}`);
 });

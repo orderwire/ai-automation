@@ -10,7 +10,8 @@ screenshot path, the order code, the line that failed. Keep answers short and pl
 | Path | What |
 |---|---|
 | `.env` | The person's settings: their store, their name. **Never read, print or edit it.** `.env.example` lists the names |
-| `lib/settings.ts` | Reads `.env` into `settings` (`storeUrl`, `name`, `phone`, `headed`, `allowOrders`) |
+| `lib/settings.ts` | Reads `.env` into `settings` (`storeUrl`, `name`, `customer`, `headed`, `allowOrders`) |
+| `lib/customers.ts` | Twelve invented Irish customers, `pickCustomer()` and `newPhone()` |
 | `lib/store.ts` | The helpers every flow uses: `byId`, `step`, `openMenu`, `itemIdsNamed`, `addToBasket`, `assertOrdersAreMeant` |
 | `flows/*.spec.ts` | The flows. `look-at-the-menu` places no order; `collection-order` places one |
 | `docs/TEST-IDS.md` | Every test id and data attribute of the storefront. **Read it before writing a flow** |
@@ -42,11 +43,18 @@ screenshots. When they are exploring, use the live browser.
 4. **Call `assertOrdersAreMeant(page)` before every click on `checkout-place-order`.** It lets a
    demo store through and stops any other store unless the person set `ML_ALLOW_ORDERS=yes`.
    Never remove it, never work around it, and never set that value for them.
-5. **Orders are collection orders.** Do not automate delivery or online payment.
-6. **One order per run.** A flow that places several orders needs the person to ask for that
+5. **Orders are collection orders.** Do not automate delivery or online payment. A collection
+   order asks no address, so no Eircode is needed.
+6. **The customer comes from `pickCustomer()`**, never typed into a flow. OrderWire tells
+   customers apart by phone number, not name: orders with one phone are one customer on the
+   till. For "five orders from five customers" use five different customers from the list or
+   `newPhone()`; for "five orders from one customer" keep one phone. Write
+   `Placed by the automation kit for ${settings.name}` in `checkout-field-note`. Never use a
+   real person's phone number.
+7. **One order per run.** A flow that places several orders needs the person to ask for that
    in so many words; the store limits orders to 20 a minute.
-7. New flows go in `flows/`, named for what they prove: `flows/sold-out-item.spec.ts`.
-8. Leave `lib/` helpers working for the flows that use them; add a helper rather than change
+8. New flows go in `flows/`, named for what they prove: `flows/sold-out-item.spec.ts`.
+9. Leave `lib/` helpers working for the flows that use them; add a helper rather than change
    what one does.
 
 ## What this kit does not do
