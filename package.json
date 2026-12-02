@@ -1,0 +1,19 @@
+{
+  "name": "ai-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Starter kit: drive your own Menu.Live store from Claude Code with Playwright",
+  "license": "UNLICENSED",
+  "scripts": {
+    "look": "playwright test flows/look-at-the-menu.spec.ts",
+    "order": "playwright test flows/collection-order.spec.ts",
+    "all": "playwright test",
+    "check": "node lib/check-setup.mjs"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "0.0.86",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "dotenv": "18.0.10"
+  }
+}

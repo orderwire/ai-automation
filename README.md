@@ -1,0 +1,119 @@
+# Menu.Live automation kit
+
+Drive your own Menu.Live store in a browser by talking to Claude. Watch it open your menu, fill
+a basket and place a collection order; ask it for screenshots; ask it to write new automation
+for you. No experience with browser automation is needed.
+
+**You need:**
+
+- A Windows 10 or 11 PC (macOS and Linux work too; the steps below are for Windows).
+- Claude Code, signed in with your own Anthropic account or API key.
+- Your own Menu.Live store with a published menu, taking collection orders, with the e-mail
+  code check turned off. A demo store is best.
+
+## Set up, once
+
+Open **PowerShell** (a normal window, not "as administrator").
+
+```powershell
+git clone https://github.com/orderwire/ai-automation.git C:\ai-automation
+cd C:\ai-automation
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+The script checks Node.js and Git (and tells you the one line to install either), installs the
+kit, and opens your settings file `.env` in Notepad. Fill in two lines, save and close:
+
+```
+ML_STORE=mystore        <- the name before .menu.live in your store's address
+ML_NAME=Somchai         <- your first name; it goes on your orders
+```
+
+`.env` stays on your PC. Git ignores it and Claude is not allowed to read it.
+
+<details>
+<summary>The same steps by hand</summary>
+
+```powershell
+winget install OpenJS.NodeJS.LTS      # if "node --version" says it is missing; then reopen PowerShell
+winget install Git.Git                # if "git --version" says it is missing; then reopen PowerShell
+cd C:\ai-automation
+npm ci
+npx playwright install chromium
+copy .env.example .env
+notepad .env
+npm run check
+```
+</details>
+
+## Run it yourself
+
+| Type | What happens |
+|---|---|
+| `npm run check` | Says whether the PC is ready and your store answers |
+| `npm run look` | Opens your menu and the first item. **Places no order** |
+| `npm run order` | Places one collection order on your store |
+
+With `ML_HEADED=yes` in `.env` you watch the browser do it. With `ML_HEADED=no` it runs hidden.
+Either way every step saves a picture under `screenshots\<date and time>\`.
+
+**`npm run order` places a real order.** It arrives on the till of your store. Accept it there
+and move it on by hand, and watch the order page in the browser follow.
+
+The kit orders on a demo store without asking. On a store that is not a demo it stops before
+"Place order", unless you write `ML_ALLOW_ORDERS=yes` in `.env`.
+
+## Talk to Claude
+
+In PowerShell, in the kit's folder:
+
+```powershell
+claude
+```
+
+Or open the folder in VS Code and use the Claude Code panel. The first time, Claude asks to use
+the **playwright** browser tools: say yes. Then just type. Some things to try, easiest first:
+
+1. *Check my setup and tell me what my store is.*
+2. *Open my store and take a screenshot of the menu.*
+3. *Open the first item with choices and show me a screenshot of the options.*
+4. *Run the look flow and show me the screenshots.*
+5. *Place a collection order and tell me the order code.*
+6. *Explain what `flows/collection-order.spec.ts` does, step by step.*
+7. *Write a flow that adds three of the same item and checks the basket total is three times
+   the price. Run it and show me.*
+8. *Write a flow that places an order, then waits until I accept it on the till and checks the
+   order page shows it as accepted.*
+9. *Write a flow that checks every item on the menu opens and shows a price.*
+
+Claude writes new flows into `flows\`. They are yours: change them, break them, ask for more.
+
+## What is in the kit
+
+| | |
+|---|---|
+| `flows\` | The automation scripts ("flows"). Two to start with |
+| `lib\` | Helpers the flows share |
+| `docs\TEST-IDS.md` | The names Menu.Live gives every button and figure, which flows find them by |
+| `CLAUDE.md` | The rules Claude follows in this folder |
+| `screenshots\` | Your pictures. Never uploaded |
+| `.env` | Your settings. Never uploaded |
+
+## When it does not work
+
+| You see | Do |
+|---|---|
+| `ML_STORE is empty` | Run `notepad .env` and write your store name |
+| `no menu at https://...menu.live` | The store name is wrong, or the store has no published menu |
+| `is not a demo store, so the kit will not place an order` | Check the store name. If you mean it, set `ML_ALLOW_ORDERS=yes` |
+| `this store confirms orders by an e-mail code` | Turn the e-mail code check off on your store |
+| `That phone number is not valid` | Set `ML_PHONE` in `.env` to a number valid in your store's country |
+| The live browser does not open | It uses Microsoft Edge. In `.mcp.json` change `msedge` to `chrome` if you only have Chrome |
+| Anything else | Ask Claude: *the last run failed, what happened?* |
+
+## Limits
+
+- It automates the Menu.Live storefront only. Nothing on the OrderWire side is automated.
+- Collection orders only: no delivery, no online payment.
+- Phone-sized browser only.
+- A store accepts at most 20 orders a minute from one address.

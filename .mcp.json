@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "node",
+      "args": [
+        "node_modules/@playwright/mcp/cli.js",
+        "--browser", "msedge",
+        "--device", "iPhone 13",
+        "--output-dir", "screenshots/live"
+      ]
+    }
+  }
+}
