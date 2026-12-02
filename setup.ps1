@@ -21,14 +21,20 @@ $missing = @()
 if (-not (Test-Tool 'node')) { $missing += 'winget install OpenJS.NodeJS.LTS' }
 if (-not (Test-Tool 'git'))  { $missing += 'winget install Git.Git' }
 if ($missing.Count -gt 0) {
-    Write-Host 'Something is missing. Run this, close PowerShell, open it again, and run setup.ps1 again:' -ForegroundColor Yellow
+    Write-Host 'Something is missing. Paste this line and press Enter:' -ForegroundColor Yellow
     $missing | ForEach-Object { Write-Host "    $_" }
+    Write-Host 'Then close PowerShell, open it again, and paste these two lines:' -ForegroundColor Yellow
+    Write-Host "    cd $PSScriptRoot"
+    Write-Host '    pwsh -ExecutionPolicy Bypass -File .\setup.ps1'
     exit 1
 }
 $nodeMajor = [int]((node --version) -replace '^v(\d+)\..*$', '$1')
 if ($nodeMajor -lt 20) {
-    Write-Host "Node.js $(node --version) is too old; the kit needs version 20 or newer. Run:" -ForegroundColor Yellow
+    Write-Host "Node.js $(node --version) is too old; the kit needs version 20 or newer. Paste this line and press Enter:" -ForegroundColor Yellow
     Write-Host '    winget upgrade OpenJS.NodeJS.LTS'
+    Write-Host 'Then close PowerShell, open it again, and paste these two lines:' -ForegroundColor Yellow
+    Write-Host "    cd $PSScriptRoot"
+    Write-Host '    pwsh -ExecutionPolicy Bypass -File .\setup.ps1'
     exit 1
 }
 Write-Host "     Node.js $(node --version), $(git --version)"

@@ -6,10 +6,22 @@ for you. No experience with browser automation is needed.
 
 **You need:**
 
-- A Windows 10 or 11 PC (macOS and Linux work too; the steps below are for Windows).
-- Claude Code, signed in with your own Anthropic account or API key.
-- Your own Menu.Live store with a published menu, taking collection orders, with the e-mail
-  code check turned off. A demo store is best.
+- A Windows 10 or 11 PC (macOS and Linux work too; the steps below are for Windows) with these
+  three tools. Check each; install only what is missing, then close and reopen PowerShell.
+
+  | Tool | You have it if… | Missing? Paste this and press Enter |
+  |---|---|---|
+  | PowerShell 7 | Start, type `pwsh`, Enter: a window opens | in the old Windows PowerShell: `winget install Microsoft.PowerShell` |
+  | Git | `git --version` prints a version | `winget install Git.Git` |
+  | Node.js 20+ | `node --version` prints `v20` or higher | `winget install OpenJS.NodeJS.LTS` (older: `winget upgrade OpenJS.NodeJS.LTS`) |
+
+- Claude, signed in with your own account: the desktop app, VS Code, or Claude Code in PowerShell.
+- Your own Menu.Live demo store. In OrderWire, open **Online stores** and pick it, and check:
+  - **Linked:** **Live** beside its address, and **Connection** says *connection Live*. The part
+    before `.menu.live` is your store name.
+  - **Menu published:** **Last publish** shows items. If not, press **Publish now**.
+  - **Collection on:** **Storefront configuration** › **Fulfilment** has **Collection** ticked.
+  - **No e-mail code:** **Storefront configuration** › **Verification method** is **None**.
 
 ## Set up, once
 
@@ -22,8 +34,15 @@ cd C:\ai-automation
 pwsh -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
-The script checks Node.js and Git (and tells you the one line to install either), installs the
-kit, and opens your settings file `.env` in Notepad. Fill in two lines, save and close:
+Paste the lines and press Enter. You'll see `Cloning into…`, then the set-up's four parts
+(`1/4` to `4/4`): it checks Node.js and Git, installs the kit and its browser, and opens your
+settings file `.env` in Notepad. Fill in two lines, save (Ctrl+S) and close; the script then
+checks everything and ends with `Ready.`
+
+If the script stops and prints a `winget` line: paste it, press Enter, close PowerShell, open it
+again, and run `cd C:\ai-automation` before running the script again (a new window starts in
+your home folder). If the download says `Repository not found`, you have no access yet.
+
 
 ```
 ML_STORE=mystore        <- the name before .menu.live in your store's address
@@ -58,7 +77,7 @@ npm run check
 | Type | What happens |
 |---|---|
 | `npm run check` | Says whether the PC is ready and your store answers |
-| `npm run look` | Opens your menu and the first item. **Places no order** |
+| `npm run look` | Opens your Menu.Live store page and its first item. **Places no order** |
 | `npm run order` | Places one collection order on your store |
 
 With `ML_HEADED=yes` in `.env` you watch the browser do it. With `ML_HEADED=no` it runs hidden.
