@@ -13,12 +13,13 @@ for you. No experience with browser automation is needed.
 
 ## Set up, once
 
-Open **PowerShell** (a normal window, not "as administrator").
+Open **PowerShell 7** (`pwsh`; a normal window, not "as administrator"). If you do not have it:
+`winget install Microsoft.PowerShell`.
 
 ```powershell
 git clone https://github.com/orderwire/ai-automation.git C:\ai-automation
 cd C:\ai-automation
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
+pwsh -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
 The script checks Node.js and Git (and tells you the one line to install either), installs the
@@ -65,14 +66,14 @@ The kit orders on a demo store without asking. On a store that is not a demo it 
 
 ## Talk to Claude
 
-In PowerShell, in the kit's folder:
+Pick the way you like; all three work the same.
 
-```powershell
-claude
-```
+- **Claude desktop app:** open the Code view, choose **Open folder** and pick `C:\ai-automation`.
+- **VS Code:** open the folder `C:\ai-automation` and use the Claude Code panel.
+- **PowerShell:** in `C:\ai-automation`, type `claude`.
 
-Or open the folder in VS Code and use the Claude Code panel. The first time, Claude asks to use
-the **playwright** browser tools: say yes. Then just type. Some things to try, easiest first:
+The first time, Claude asks to use the **playwright** browser tools: say yes. Then just type, or
+talk. Some things to try, easiest first:
 
 1. *Check my setup and tell me what my store is.*
 2. *Open my store and take a screenshot of the menu.*
@@ -85,6 +86,10 @@ the **playwright** browser tools: say yes. Then just type. Some things to try, e
 8. *Write a flow that places an order, then waits until I accept it on the till and checks the
    order page shows it as accepted.*
 9. *Write a flow that checks every item on the menu opens and shows a price.*
+10. *Find "Pad Thai" on the menu, add 7 of them, then remove it from the basket again. Show me
+    a screenshot after each step.* (Use an item from your own menu.)
+11. *I am going to take "Pad Thai" off the menu in OrderWire. Wait for me, then check it is gone
+    from the storefront, or shows as unavailable.*
 
 Claude writes new flows into `flows\`. They are yours: change them, break them, ask for more.
 

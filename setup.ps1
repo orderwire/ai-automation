@@ -1,7 +1,9 @@
 # One-time setup of the automation kit on a Windows PC.
-# Run it from the kit's folder, in a normal PowerShell window (not as administrator):
+# Run it from the kit's folder, in a normal PowerShell 7 window (not as administrator):
 #
-#     powershell -ExecutionPolicy Bypass -File .\setup.ps1
+#     pwsh -ExecutionPolicy Bypass -File .\setup.ps1
+#
+# Windows PowerShell 5.1 runs it too.
 #
 # It checks Node.js and Git, installs the kit's packages and its browser, and makes your .env.
 # It is safe to run again.

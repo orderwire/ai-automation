@@ -11,7 +11,7 @@ screenshot path, the order code, the line that failed. Keep answers short and pl
 |---|---|
 | `.env` | The person's settings: their store, their name. **Never read, print or edit it.** `.env.example` lists the names |
 | `lib/settings.ts` | Reads `.env` into `settings` (`storeUrl`, `name`, `phone`, `headed`, `allowOrders`) |
-| `lib/store.ts` | The helpers every flow uses: `byId`, `step`, `openMenu`, `addToBasket`, `assertOrdersAreMeant` |
+| `lib/store.ts` | The helpers every flow uses: `byId`, `step`, `openMenu`, `itemIdsNamed`, `addToBasket`, `assertOrdersAreMeant` |
 | `flows/*.spec.ts` | The flows. `look-at-the-menu` places no order; `collection-order` places one |
 | `docs/TEST-IDS.md` | Every test id and data attribute of the storefront. **Read it before writing a flow** |
 | `screenshots/` | Step screenshots, one folder per run. `screenshots/live/` holds the ones you take live |
@@ -33,7 +33,9 @@ screenshots. When they are exploring, use the live browser.
 
 1. **Find controls by test id only**, with `byId(page, '<id>')` and the data attributes in
    `docs/TEST-IDS.md`. Never by text, label, CSS class or position. If no test id fits, say so;
-   do not fall back to text.
+   do not fall back to text. The one exception: when the person names a menu item ("find the
+   Pad Thai"), `itemIdsNamed(page, 'pad thai')` turns the name into item ids; hold the id after
+   that. If it returns several, ask which one.
 2. **Read state from data attributes** (`data-status`, `data-count`), not from wording.
 3. **Wrap each thing a person would name in `step(page, 'name', async () => { ... })`.** Each
    step saves a screenshot. End a step with an `expect` of what it should have achieved.

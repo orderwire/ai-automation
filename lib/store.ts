@@ -103,3 +103,15 @@ export async function addToBasket(page: Page, itemId: string): Promise<void> {
   await expect(sheet).toBeHidden();
   await expect(byId(page, 'menu-added')).toBeVisible();
 }
+
+/**
+ * The ids of the items on sale whose name contains the text (any letter case). A name is how a
+ * person points at an item; the id it returns is how a flow then holds on to it.
+ */
+export async function itemIdsNamed(page: Page, text: string): Promise<string[]> {
+  const wanted = text.trim().toLowerCase();
+  const found = await availableRows(page).evaluateAll((rows, needle) => rows
+    .filter(row => (row.querySelector('[data-testid="menu-item-name"]')?.textContent ?? '').toLowerCase().includes(needle))
+    .map(row => row.getAttribute('data-item-id')!), wanted);
+  return [...new Set(found)];
+}
