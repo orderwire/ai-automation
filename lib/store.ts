@@ -7,7 +7,9 @@ import { settings } from './settings';
 export const byId = (scope: Page | Locator, id: string) => scope.locator(`[data-testid="${id}"]`);
 
 // One folder per run: screenshots/2026-12-02_10-45-07/01-the-menu.png
-const stamp = new Date().toISOString().slice(0, 19).replace('T', '_').replace(/:/g, '-');
+const now = new Date();
+const two = (value: number) => String(value).padStart(2, '0');
+const stamp = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}_${two(now.getHours())}-${two(now.getMinutes())}-${two(now.getSeconds())}`;
 const runFolder = path.resolve(__dirname, '..', 'screenshots', stamp);
 let stepNumber = 0;
 

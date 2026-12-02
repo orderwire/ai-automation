@@ -9,6 +9,8 @@ import { addToBasket, assertOrdersAreMeant, availableItemIds, byId, inspectItem,
  * order, then the order page. IT PLACES A REAL ORDER on the store in .env. It arrives on that
  * store's till, where you accept it and move it on by hand.
  */
+const codeCheckIsOn = 'this store confirms orders by an e-mail code, which a flow cannot read: turn that off on the store';
+
 test('a collection order', async ({ page }) => {
   const customer = pickCustomer();
   await step(page, 'the menu', async () => {
@@ -56,10 +58,10 @@ test('a collection order', async ({ page }) => {
     await byId(form, 'checkout-field-name').fill(customer.name);
     await byId(form, 'checkout-field-phone').fill(customer.phone);
     await byId(form, 'checkout-field-note').fill(`Placed by the automation kit for ${settings.name}`);
-    expect(
-      await byId(form, 'checkout-field-email').count(),
-      'this store confirms orders by an e-mail code, which a flow cannot read: turn that off on the store',
-    ).toBe(0);
+    // An optional e-mail is left empty. A required one means the store confirms by e-mail code
+    const email = byId(form, 'checkout-field-email');
+    const emailRequired = (await email.count()) > 0 && (await email.evaluate(input => (input as HTMLInputElement).required));
+    expect(emailRequired, codeCheckIsOn).toBe(false);
     await expect(byId(form, 'checkout-place-order')).toHaveAttribute('data-status', 'ready');
   });
 
@@ -67,7 +69,13 @@ test('a collection order', async ({ page }) => {
 
   await step(page, 'order placed', async () => {
     await byId(form, 'checkout-place-order').click();
-    await page.waitForURL(/\/orders\/[0-9a-f-]+/, { timeout: 30_000 });
+    // Either the order page opens, or the store asks for an e-mail code
+    const codeStep = byId(page, 'email-code-step');
+    await Promise.race([
+      page.waitForURL(/\/orders\/[0-9a-f-]+/, { timeout: 30_000 }),
+      codeStep.waitFor({ state: 'visible', timeout: 30_000 }),
+    ]);
+    expect(await codeStep.count(), codeCheckIsOn).toBe(0);
     await expect(byId(page, 'order-code')).toHaveText(/\S/);
     await expect(byId(page, 'order-status')).toHaveAttribute('data-status', /\S/);
   });

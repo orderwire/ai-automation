@@ -119,7 +119,7 @@ Claude writes new flows into `flows\`. They are yours: change them, break them, 
 | `ML_STORE is empty` | Run `notepad .env` and write your store name |
 | `no menu at https://...menu.live` | The store name is wrong, or the store has no published menu |
 | `is not a demo store, so the kit will not place an order` | Check the store name. If you mean it, set `ML_ALLOW_ORDERS=yes` |
-| `this store confirms orders by an e-mail code` | Turn the e-mail code check off on your store |
+| `this store confirms orders by an e-mail code` | Turn the e-mail code check off on your store. An optional e-mail field is fine; the flow leaves it empty |
 | `That phone number is not valid` | Your store is not in Ireland: set `ML_PHONE` in `.env` to a number valid in its country |
 | The live browser does not open | It uses Microsoft Edge. In `.mcp.json` change `msedge` to `chrome` if you only have Chrome |
 | Anything else | Ask Claude: *the last run failed, what happened?* |
